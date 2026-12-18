@@ -6,6 +6,10 @@ namespace ERGraph
 {
     using EntityID = int;
 
+    /// <summary>
+    /// An in-memory graph database of entities (nodes) and the relationships
+    /// (edges) between them, with trait data stored per entity and relationship.
+    /// </summary>
     public class Database
     {
         private static readonly int s_columnSizeIncrement = 64;
