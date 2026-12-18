@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="ERGraph.Test/ERGraph.Test.csproj" />
-  <Project Path="ERGraph/ERGraph.csproj" />
+  <Project Path="src/ERGraph/ERGraph.csproj" />
+  <Project Path="tests/ERGraph.Test/ERGraph.Test.csproj" />
 </Solution>

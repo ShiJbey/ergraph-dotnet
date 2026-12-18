@@ -1,7 +1,33 @@
 <Project>
-    <PropertyGroup>
-        <BaseOutputPath>$(SolutionDir)/build/$(MSBuildProjectName)/bin/</BaseOutputPath>
-        <BaseIntermediateOutputPath>$(SolutionDir)/build/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
-        <OutputPath>$(BaseOutputPath)$(Configuration)/</OutputPath>
-    </PropertyGroup>
+  <PropertyGroup>
+    <!-- Language & compiler -->
+    <!-- Unity/Godot consume the compiled netstandard2.1 DLL, so the C# version is free to be modern.
+         Features needing runtime support (e.g. static abstract interface members) fail the
+         netstandard2.1 build. Use 9.0 only if Unity must compile this source directly. -->
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+
+    <!-- Metadata -->
+    <Authors>Shi Johnson-Bey</Authors>
+    <Version>1.0.0</Version>
+    <Copyright>Copyright © $([System.DateTime]::UtcNow.Year) $(Authors)</Copyright>
+    <RepositoryUrl>https://github.com/ShiJbey/ergraph-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- Build output & reproducibility -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)build</ArtifactsPath>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <DebugType>portable</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
 </Project>
