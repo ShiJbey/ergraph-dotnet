@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ERGraph\ERGraph.csproj" />
+    <ProjectReference Include="../../src/ERGraph/ERGraph.csproj" />
   </ItemGroup>
 
 </Project>
